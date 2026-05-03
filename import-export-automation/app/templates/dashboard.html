@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="hero card">
+  <div>
+    <p class="eyebrow">Monitoring & Throughput</p>
+    <h2>Track processing outcomes and export activity</h2>
+    <p>Monitor document volume, country coverage, and operation history to keep customs workflows fast and reliable.</p>
+  </div>
+</section>
+
+<section class="stats-grid">
+  <article class="card stat-card">
+    <p class="metric-label">Total Documents</p>
+    <p class="metric-value">{{ total }}</p>
+  </article>
+
+  <article class="card stat-card">
+    <p class="metric-label">Coverage</p>
+    <p class="metric-value">{{ by_country|length }} country forms</p>
+  </article>
+
+  <article class="card stat-card">
+    <p class="metric-label">Distribution</p>
+    <p class="metric-value">
+      {% if by_country %}
+        {% for country, count in by_country.items() %}
+          {{ country }}: {{ count }}{% if not loop.last %}, {% endif %}
+        {% endfor %}
+      {% else %}
+        No records
+      {% endif %}
+    </p>
+  </article>
+</section>
+
+<section class="card">
+  <div class="card-head">
+    <h2>Processed History</h2>
+    <span class="chip">Operations log</span>
+  </div>
+
+  {% if documents %}
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>File</th>
+            <th>Country</th>
+            <th>Created</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for doc in documents %}
+          <tr>
+            <td>{{ doc['id'] }}</td>
+            <td>{{ doc['original_filename'] }}</td>
+            <td>{{ doc['country'] }}</td>
+            <td>{{ doc['created_at'] }}</td>
+            <td>
+              <div class="row-actions">
+                <a class="btn btn-ghost" href="{{ url_for('review_document', doc_id=doc['id']) }}">Review</a>
+                <a class="btn btn-ghost" href="{{ url_for('export_document', doc_id=doc['id'], fmt='pdf') }}">PDF</a>
+                <a class="btn btn-ghost" href="{{ url_for('export_document', doc_id=doc['id'], fmt='json') }}">JSON</a>
+              </div>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <div class="empty-state">
+      <p>No history available yet.</p>
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

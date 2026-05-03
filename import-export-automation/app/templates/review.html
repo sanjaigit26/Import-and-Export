@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="card">
+  <div class="card-head">
+    <h2>Validation & Correction</h2>
+    <span class="chip">Human in the loop</span>
+  </div>
+
+  <div class="meta-row">
+    <p><strong>File:</strong> {{ doc['original_filename'] }}</p>
+    <div class="row-actions">
+      <a class="btn btn-ghost" href="{{ url_for('export_document', doc_id=doc['id'], fmt='pdf') }}">Download PDF</a>
+      <a class="btn btn-ghost" href="{{ url_for('export_document', doc_id=doc['id'], fmt='json') }}">Download JSON</a>
+    </div>
+  </div>
+
+  <form method="post" class="form-grid two-col">
+    <div class="field full">
+      <label for="country">Country Form</label>
+      <select id="country" name="country" required>
+        <option value="IN" {% if data['country_code'] == 'IN' %}selected{% endif %}>India</option>
+        <option value="US" {% if data['country_code'] == 'US' %}selected{% endif %}>United States</option>
+        <option value="EU" {% if data['country_code'] == 'EU' %}selected{% endif %}>European Union</option>
+        <option value="SG" {% if data['country_code'] == 'SG' %}selected{% endif %}>Singapore</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="shipper_details">Shipper Details</label>
+      <textarea id="shipper_details" name="shipper_details">{{ data['shipper_details'] }}</textarea>
+    </div>
+
+    <div class="field">
+      <label for="consignee_details">Consignee Details</label>
+      <textarea id="consignee_details" name="consignee_details">{{ data['consignee_details'] }}</textarea>
+    </div>
+
+    <div class="field">
+      <label for="product_description">Product Description</label>
+      <textarea id="product_description" name="product_description">{{ data['product_description'] }}</textarea>
+    </div>
+
+    <div class="field">
+      <label for="quantity_and_value">Quantity and Value</label>
+      <textarea id="quantity_and_value" name="quantity_and_value">{{ data['quantity_and_value'] }}</textarea>
+    </div>
+
+    <div class="field">
+      <label for="hs_codes">HS Codes</label>
+      <textarea id="hs_codes" name="hs_codes">{{ data['hs_codes'] }}</textarea>
+    </div>
+
+    <div class="field">
+      <label for="dates_and_shipment_details">Dates and Shipment Details</label>
+      <textarea id="dates_and_shipment_details" name="dates_and_shipment_details">{{ data['dates_and_shipment_details'] }}</textarea>
+    </div>
+
+    <div class="field full">
+      <div class="sticky-actions">
+        <button class="btn btn-primary" type="submit" data-loading-text="Saving corrections...">Save Corrections</button>
+      </div>
+    </div>
+  </form>
+</section>
+
+<section class="card">
+  <div class="card-head">
+    <h3>OCR Text Excerpt</h3>
+    <span class="chip">Raw extraction</span>
+  </div>
+  <pre>{{ doc['text_excerpt'] }}</pre>
+</section>
+{% endblock %}
